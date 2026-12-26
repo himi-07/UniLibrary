@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniLibrary — Digital University Library | Pundra University</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0f19',
+            slateCard: '#111827',
+            slatePanel: '#162033',
+            slateBorder: '#1f2937',
+            cyanAccent: '#06b6d4',
+            skyAccent: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #0b0f19;
+      color: #f9fafb;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .grid-backdrop {
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.36) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.36) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-cyan {
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.16) 0%, rgba(11, 15, 25, 0) 70%);
+    }
+    .glow-sky {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(11, 15, 25, 0) 70%);
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Toast Notification Container (No alert() or confirm() used anywhere) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ================================================================= -->
+  <!-- VIEW 1: SPLIT-SCREEN AUTHENTICATION GATEWAY (PUBians Structure)   -->
+  <!-- ================================================================= -->
+  <div id="auth-view" class="relative min-h-screen flex items-center justify-center grid-backdrop px-4 py-10 sm:px-6 lg:px-8">
+    <div class="pointer-events-none fixed top-0 left-1/4 w-[620px] h-[620px] glow-cyan -translate-x-1/2 -translate-y-1/3"></div>
+    <div class="pointer-events-none fixed bottom-0 right-1/4 w-[520px] h-[520px] glow-sky translate-x-1/3 translate-y-1/3"></div>
+
+    <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left Hero Panel -->
+      <div class="lg:col-span-7 space-y-7 animate-fade-slide">
+        <!-- Brand Wordmark -->
+        <div class="inline-flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-400 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+            <svg class="w-6 h-6 text-[#0b0f19]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-extrabold tracking-tight text-white leading-none">UniLibrary</h1>
+            <p class="text-xs sm:text-sm font-medium text-sky-400 mt-1">Pundra University of Science and Technology</p>
+          </div>
+        </div>
+
+        <!-- Headline & Subcopy -->
+        <div class="space-y-4">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Search academic books, manage borrowing requests, and track returns effortlessly.
+          </h2>
+          <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+            A centralized digital library for Pundra University students, librarians, and administrators—organized across departments, semesters, and book categories with real-time loan and return tracking.
+          </p>
+        </div>
+
+        <!-- 4 Category Pills (Inline SVG only) -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 pt-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-xs sm:text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Textbooks</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-xs sm:text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <span>Lab Manuals</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-xs sm:text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>Reference</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] border border-[#1f2937] text-xs sm:text-sm text-slate-200">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+            </svg>
+            <span>Journals</span>
+          </div>
+        </div>
+
+        <!-- Demo Explorer Trigger -->
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <button id="demo-dashboard-btn" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111827] hover:bg-[#1f2937] border border-cyan-500/40 text-sm font-semibold text-cyan-300 transition-all cursor-pointer group">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Explore Demo Dashboard</span>
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+          <span class="text-xs text-slate-500">Instant access with seeded CS, EEE, Math, Networking &amp; Digital Logic titles</span>
+        </div>
+      </div>
+
+      <!-- Right Authentication Panel -->
+      <div class="lg:col-span-5 animate-fade-slide">
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50">
+          <!-- Mode Tabs -->
+          <div class="grid grid-cols-3 gap-1 p-1 bg-[#0b0f19] border border-[#1f2937] rounded-xl mb-6" role="tablist">
+            <button type="button" data-auth-tab="login" class="auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-[#1f2937] text-white">
+              Log in
+            </button>
+            <button type="button" data-auth-tab="register" class="auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-400 hover:text-white">
+              Register
+            </button>
+            <button type="button" data-auth-tab="forgot" class="auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-400 hover:text-white">
+              Forgot password
+            </button>
+          </div>
+
+          <form id="auth-form" class="space-y-4">
+            <div class="mb-2">
+              <h3 id="auth-heading" class="text-xl font-bold text-white">Log in to UniLibrary</h3>
+              <p id="auth-subtext" class="text-sm text-slate-400 mt-1">Sign in with your university ID or email to continue.</p>
+            </div>
+
+            <!-- Register-only Full Name -->
+            <div id="field-fullname" class="hidden space-y-1.5">
+              <label for="auth-fullname" class="block text-xs font-medium text-slate-300">Full Name</label>
+              <input id="auth-fullname" type="text" placeholder="e.g. Nadia Islam"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+            </div>
+
+            <!-- ID or Email -->
+            <div class="space-y-1.5">
+              <label for="auth-identifier" class="block text-xs font-medium text-slate-300">University ID or Email</label>
+              <input id="auth-identifier" type="text" required placeholder="e.g. 221-15-4082 or student@pundrauniversity.edu.bd"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+            </div>
+
+            <!-- Register-only Department -->
+            <div id="field-department" class="hidden space-y-1.5">
+              <label for="auth-department" class="block text-xs font-medium text-slate-300">Department</label>
+              <select id="auth-department"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                <option value="CSE">Computer Science &amp; Engineering (CSE)</option>
+                <option value="EEE">Electrical &amp; Electronic Engineering (EEE)</option>
+                <option value="Math">Mathematics &amp; Sciences</option>
+                <option value="Networking">Networking &amp; Systems</option>
+                <option value="Digital Logic">Digital Logic &amp; Embedded</option>
+              </select>
+            </div>
+
+            <!-- Password -->
+            <div id="field-password" class="space-y-1.5">
+              <label for="auth-password" class="block text-xs font-medium text-slate-300">Password</label>
+              <input id="auth-password" type="password" placeholder="Enter your password"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" />
+            </div>
+
+            <!-- Demo Role Selector -->
+            <div id="field-role" class="space-y-1.5 pt-1">
+              <span class="block text-xs font-medium text-slate-300">Demo Role</span>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] cursor-pointer text-xs font-semibold text-slate-300 hover:border-cyan-500/50 has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/15 has-[:checked]:text-cyan-200 transition-colors">
+                  <input type="radio" name="auth-role" value="Student" checked class="sr-only" />
+                  <span>Student</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] cursor-pointer text-xs font-semibold text-slate-300 hover:border-cyan-500/50 has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/15 has-[:checked]:text-cyan-200 transition-colors">
+                  <input type="radio" name="auth-role" value="Librarian" class="sr-only" />
+                  <span>Librarian</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] cursor-pointer text-xs font-semibold text-slate-300 hover:border-cyan-500/50 has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-500/15 has-[:checked]:text-cyan-200 transition-colors">
+                  <input type="radio" name="auth-role" value="Admin" class="sr-only" />
+                  <span>Admin</span>
+                </label>
+              </div>
+            </div>
+
+            <button id="auth-submit-btn" type="submit"
+              class="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-[#0b0f19] font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+              Continue
+            </button>
+          </form>
+
+          <p class="text-[11px] text-slate-500 text-center mt-5">
+            Local demo session with localStorage persistence for Pundra University.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- VIEW 2: FULL INTERACTIVE LIBRARY DASHBOARD                        -->
+  <!-- ================================================================= -->
+  <div id="dashboard-view" class="hidden min-h-screen flex flex-col bg-[#0b0f19]">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#0b0f19]/92 backdrop-blur-md border-b border-[#1f2937]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-3">
+          <!-- Brand -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-sky-400 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#0b0f19]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <span class="font-extrabold text-base tracking-tight text-white">UniLibrary</span>
+              <span class="hidden sm:block text-[11px] text-sky-400 leading-none">Pundra University</span>
+            </div>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Quick Role Switcher -->
+            <select id="header-role-select" aria-label="Active role"
+              class="px-2.5 py-1.5 rounded-lg bg-[#111827] border border-cyan-500/35 text-xs font-semibold text-cyan-300 focus:outline-none focus:border-cyan-400 cursor-pointer">
+              <option value="Student">Role: Student</option>
+              <option value="Librarian">Role: Librarian</option>
+              <option value="Admin">Role: Admin</option>
+            </select>
+
+            <span id="nav-user-name" class="hidden md:inline-block text-sm font-medium text-slate-300">Demo User</span>
+
+            <button id="logout-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#1f2937] border border-[#1f2937] text-xs font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span class="hidden sm:inline">Log out</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px" aria-label="Library sections">
+          <button data-tab="catalog" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-cyan-400 text-white transition-colors">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span>Catalog</span>
+          </button>
+
+          <button data-tab="loans" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>My Loans</span>
+            <span id="badge-active-loans" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300">0</span>
+          </button>
+
+          <button data-tab="requests" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Borrowing Requests</span>
+            <span id="badge-pending-req" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300">0</span>
+          </button>
+
+          <button data-tab="staff" class="dash-tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span>Librarian &amp; Admin Dashboard</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- =========================================================== -->
+      <!-- TAB 1: CATALOG                                              -->
+      <!-- =========================================================== -->
+      <section id="tab-catalog" class="space-y-6 animate-fade-slide">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Academic Book Catalog</h2>
+            <p class="text-sm text-slate-400 mt-1">Search textbooks, lab manuals, reference works, and journals across departments.</p>
+          </div>
+          <div class="text-xs text-slate-400">
+            Showing <span id="catalog-count" class="font-semibold text-white">0</span> titles
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input id="catalog-search" type="text" placeholder="Search by title, author, ISBN, or topic..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div class="flex gap-2.5">
+              <select id="catalog-dept" class="px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500">
+                <option value="All">All Departments</option>
+                <option value="CSE">CSE</option>
+                <option value="EEE">EEE</option>
+                <option value="Math">Math</option>
+                <option value="Networking">Networking</option>
+                <option value="Digital Logic">Digital Logic</option>
+              </select>
+              <select id="catalog-avail" class="px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500">
+                <option value="All">All Availability</option>
+                <option value="Available">Available Only</option>
+                <option value="Checked Out">Checked Out</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catalog-cat-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+            <button data-cat="All" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-[#0b0f19]">All</button>
+            <button data-cat="Textbooks" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0b0f19] text-slate-300 border border-[#1f2937] hover:border-cyan-500/40">Textbooks</button>
+            <button data-cat="Lab Manuals" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0b0f19] text-slate-300 border border-[#1f2937] hover:border-cyan-500/40">Lab Manuals</button>
+            <button data-cat="Reference" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0b0f19] text-slate-300 border border-[#1f2937] hover:border-cyan-500/40">Reference</button>
+            <button data-cat="Journals" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0b0f19] text-slate-300 border border-[#1f2937] hover:border-cyan-500/40">Journals</button>
+          </div>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </section>
+
+      <!-- =========================================================== -->
+      <!-- TAB 2: MY LOANS & RETURN HISTORY                            -->
+      <!-- =========================================================== -->
+      <section id="tab-loans" class="hidden space-y-8 animate-fade-slide">
+        <div>
+          <h2 class="text-2xl font-bold text-white">My Loans</h2>
+          <p class="text-sm text-slate-400 mt-1">Track active borrows, due dates, renewal requests, and overdue indicators.</p>
+          <div id="active-loans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-4"></div>
+        </div>
+
+        <div class="pt-6 border-t border-[#1f2937]">
+          <h3 class="text-lg font-bold text-white mb-3">Return History</h3>
+          <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#0b0f19]/70 border-b border-[#1f2937] text-[11px] uppercase tracking-wider text-slate-400">
+                    <th class="px-4 py-3 font-semibold">Book Title</th>
+                    <th class="px-4 py-3 font-semibold">Borrower</th>
+                    <th class="px-4 py-3 font-semibold">Borrowed</th>
+                    <th class="px-4 py-3 font-semibold">Returned</th>
+                    <th class="px-4 py-3 font-semibold">Fine</th>
+                  </tr>
+                </thead>
+                <tbody id="loan-history-body" class="divide-y divide-[#1f2937] text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== -->
+      <!-- TAB 3: BORROWING REQUESTS                                   -->
+      <!-- =========================================================== -->
+      <section id="tab-requests" class="hidden space-y-6 animate-fade-slide">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Borrowing Requests</h2>
+          <p class="text-sm text-slate-400 mt-1">Submit new book borrow requests and monitor approval statuses.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Quick Submit Form -->
+          <div class="lg:col-span-4 bg-[#111827] border border-[#1f2937] rounded-2xl p-5">
+            <h3 class="text-base font-bold text-white mb-1">Submit Borrow Request</h3>
+            <p class="text-xs text-slate-400 mb-4">Choose an academic book and preferred loan duration.</p>
+            <form id="quick-request-form" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Book</label>
+                <select id="req-book-select" class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Loan Duration</label>
+                <select id="req-days-select" class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="7">7 Days</option>
+                  <option value="14" selected>14 Days (Standard)</option>
+                  <option value="21">21 Days (Research)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Note for Librarian</label>
+                <textarea id="req-note" rows="2" placeholder="Optional course or lab reference..."
+                  class="w-full px-3 py-2 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-[#0b0f19] text-sm font-bold transition-all cursor-pointer">
+                Submit Request
+              </button>
+            </form>
+          </div>
+
+          <!-- Requests List -->
+          <div class="lg:col-span-8 space-y-3" id="requests-list"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================== -->
+      <!-- TAB 4: LIBRARIAN & ADMIN DASHBOARD                          -->
+      <!-- =========================================================== -->
+      <section id="tab-staff" class="hidden space-y-6 animate-fade-slide">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-white">Librarian &amp; Admin Dashboard</h2>
+            <p class="text-sm text-slate-400 mt-1">Manage catalog inventory, approve borrowing requests, track returns, and export reports.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-csv-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-[#1f2937] border border-cyan-500/40 text-xs font-semibold text-cyan-300 transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export CSV</span>
+            </button>
+            <button id="reset-demo-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#111827] hover:bg-rose-500/20 border border-rose-500/40 text-xs font-semibold text-rose-300 transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Reset Demo Data</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total Books</p>
+            <p id="kpi-total-books" class="text-3xl font-extrabold text-white mt-1.5">0</p>
+          </div>
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Active Loans</p>
+            <p id="kpi-active-loans" class="text-3xl font-extrabold text-cyan-400 mt-1.5">0</p>
+          </div>
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Pending Requests</p>
+            <p id="kpi-pending-req" class="text-3xl font-extrabold text-amber-400 mt-1.5">0</p>
+          </div>
+          <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-5">
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Overdue Returns</p>
+            <p id="kpi-overdue" class="text-3xl font-extrabold text-rose-400 mt-1.5">0</p>
+          </div>
+        </div>
+
+        <!-- Add / Edit Book Form -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="book-form-heading" class="text-lg font-bold text-white">Add New Book to Catalog</h3>
+            <button id="cancel-edit-book-btn" type="button" class="hidden text-xs font-semibold text-slate-400 hover:text-white">Cancel Edit</button>
+          </div>
+          <form id="book-form" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <input type="hidden" id="book-edit-id" />
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-slate-300 mb-1">Book Title</label>
+                <input id="book-title" type="text" required placeholder="e.g. Operating System Concepts"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Author</label>
+                <input id="book-author" type="text" required placeholder="e.g. Silberschatz, Galvin"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">ISBN</label>
+                <input id="book-isbn" type="text" required placeholder="978-1118063330"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Category</label>
+                <select id="book-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+                  <option value="Textbooks">Textbooks</option>
+                  <option value="Lab Manuals">Lab Manuals</option>
+                  <option value="Reference">Reference</option>
+                  <option value="Journals">Journals</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Department</label>
+                  <select id="book-dept" class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500">
+                    <option value="CSE">CSE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Math">Math</option>
+                    <option value="Networking">Networking</option>
+                    <option value="Digital Logic">Digital Logic</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-slate-300 mb-1">Total Copies</label>
+                  <input id="book-copies" type="number" min="1" max="100" required value="5"
+                    class="w-full px-3 py-2.5 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500" />
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-slate-300 mb-1">Summary</label>
+                <textarea id="book-desc" rows="2" required placeholder="Brief syllabus coverage..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-sm text-white focus:outline-none focus:border-cyan-500 resize-none"></textarea>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-3">
+              <label class="block text-xs font-medium text-slate-300">Cover Preview &amp; Upload</label>
+              <div class="aspect-[4/3] rounded-xl overflow-hidden border border-[#1f2937] bg-[#0b0f19]">
+                <img id="book-cover-preview" src="" alt="Book cover preview" class="w-full h-full object-cover" />
+              </div>
+              <label class="block w-full py-2 px-3 rounded-xl bg-[#0b0f19] hover:bg-[#1f2937] border border-[#1f2937] text-center text-xs font-semibold text-cyan-300 cursor-pointer">
+                Upload Cover Image
+                <input id="book-cover-file" type="file" accept="image/*" class="hidden" />
+              </label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-cover="cse" class="preset-cover-btn py-1.5 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-[11px] text-slate-300 hover:border-cyan-500/40">CS Cover</button>
+                <button type="button" data-cover="eee" class="preset-cover-btn py-1.5 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-[11px] text-slate-300 hover:border-cyan-500/40">EEE Cover</button>
+                <button type="button" data-cover="math" class="preset-cover-btn py-1.5 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-[11px] text-slate-300 hover:border-cyan-500/40">Math Cover</button>
+                <button type="button" data-cover="net" class="preset-cover-btn py-1.5 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-[11px] text-slate-300 hover:border-cyan-500/40">Net Cover</button>
+              </div>
+              <button type="submit" id="book-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 text-[#0b0f19] text-sm font-bold hover:from-cyan-400 hover:to-sky-300 cursor-pointer">
+                Save Book
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Approve / Reject Borrowing Requests Queue -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="text-lg font-bold text-white">Borrowing Requests Queue</h3>
+          <div id="staff-requests-queue" class="space-y-3"></div>
+        </div>
+
+        <!-- Return Tracking Table -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-[#1f2937]">
+            <h3 class="text-lg font-bold text-white">Return Tracking &amp; Fines</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#0b0f19]/70 border-b border-[#1f2937] text-[11px] uppercase tracking-wider text-slate-400">
+                  <th class="px-4 py-3 font-semibold">Book</th>
+                  <th class="px-4 py-3 font-semibold">Student</th>
+                  <th class="px-4 py-3 font-semibold">Due Date</th>
+                  <th class="px-4 py-3 font-semibold">Status</th>
+                  <th class="px-4 py-3 font-semibold">Fine (BDT)</th>
+                  <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-returns-body" class="divide-y divide-[#1f2937] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inventory Management List -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-2xl overflow-hidden">
+          <div class="p-5 border-b border-[#1f2937]">
+            <h3 class="text-lg font-bold text-white">Catalog Inventory</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#0b0f19]/70 border-b border-[#1f2937] text-[11px] uppercase tracking-wider text-slate-400">
+                  <th class="px-4 py-3 font-semibold">Title</th>
+                  <th class="px-4 py-3 font-semibold">Dept / Category</th>
+                  <th class="px-4 py-3 font-semibold">Copies</th>
+                  <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staff-inventory-body" class="divide-y divide-[#1f2937] text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- MODAL: BOOK DETAIL                                                -->
+  <!-- ================================================================= -->
+  <div id="book-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#111827] border border-[#1f2937] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-slide">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#1f2937]">
+        <span id="modal-cat-badge" class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-semibold"></span>
+        <button id="close-book-modal" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-5">
+          <div class="aspect-[4/3] rounded-xl overflow-hidden border border-[#1f2937] bg-[#0b0f19]">
+            <img id="modal-cover" src="" alt="Book cover" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <h3 id="modal-title" class="text-xl font-bold text-white leading-snug"></h3>
+            <p id="modal-author" class="text-sm text-sky-400 font-medium"></p>
+            <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+            <div class="p-3 rounded-xl bg-[#0b0f19] border border-[#1f2937] text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-500">Department</span><span id="modal-dept" class="text-slate-200"></span></div>
+              <div class="flex justify-between"><span class="text-slate-500">ISBN</span><span id="modal-isbn" class="font-mono text-slate-200"></span></div>
+              <div class="flex justify-between"><span class="text-slate-500">Available Copies</span><span id="modal-copies" class="text-cyan-300 font-semibold"></span></div>
+            </div>
+          </div>
+          <button id="modal-borrow-btn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:from-cyan-400 hover:to-sky-300 text-[#0b0f19] text-sm font-bold transition-all cursor-pointer">
+            Request Borrow
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- APPLICATION LOGIC                                                 -->
+  <!-- ================================================================= -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'unilibrary_pundra_v1';
+      const SESSION_KEY = 'unilibrary_session_v1';
+
+      function makeCoverSVG(code, label, accent) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#111827"/>
+              <stop offset="100%" stop-color="#0b0f19"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="480" fill="url(#g)"/>
+          <rect x="44" y="44" width="552" height="392" rx="18" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2"/>
+          <text x="84" y="130" fill="${accent}" font-family="Inter, sans-serif" font-size="22" font-weight="800" letter-spacing="3">${code}</text>
+          <text x="84" y="235" fill="#f9fafb" font-family="Inter, sans-serif" font-size="34" font-weight="700">${label}</text>
+          <text x="84" y="285" fill="#94a3b8" font-family="Inter, sans-serif" font-size="18">Pundra University Digital Library</text>
+          <line x1="84" y1="380" x2="320" y2="380" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const PRESET_COVERS = {
+        cse: makeCoverSVG('CS / ALGORITHMS', 'Algorithms & Systems', '#06b6d4'),
+        eee: makeCoverSVG('EEE / CIRCUITS', 'Signals & Electronics', '#38bdf8'),
+        math: makeCoverSVG('MATH / ANALYSIS', 'Linear Algebra & Calc', '#22d3ee'),
+        net: makeCoverSVG('NET / PROTOCOLS', 'Computer Networks', '#0ea5e9')
+      };
+
+      const todayStr = () => new Date().toISOString().slice(0, 10);
+      const addDaysStr = (days) => {
+        const d = new Date(Date.now() + days * 86400000);
+        return d.toISOString().slice(0, 10);
+      };
+
+      const DEFAULT_DB = {
+        books: [
+          {
+            id: 'b-1',
+            title: 'Introduction to Algorithms (CLRS)',
+            author: 'Thomas H. Cormen, Charles E. Leiserson',
+            isbn: '978-0262033848',
+            category: 'Textbooks',
+            dept: 'CSE',
+            totalCopies: 6,
+            availableCopies: 4,
+            cover: PRESET_COVERS.cse,
+            description: 'Comprehensive treatment of modern algorithms, graph theory, dynamic programming, and NP-completeness.'
+          },
+          {
+            id: 'b-2',
+            title: 'Computer Networking: A Top-Down Approach',
+            author: 'James F. Kurose, Keith W. Ross',
+            isbn: '978-0136681557',
+            category: 'Textbooks',
+            dept: 'Networking',
+            totalCopies: 5,
+            availableCopies: 3,
+            cover: PRESET_COVERS.net,
+            description: 'Covers HTTP, DNS, TCP/IP congestion control, routing protocols, wireless networks, and network security.'
+          },
+          {
+            id: 'b-3',
+            title: 'Digital Design & Computer Architecture',
+            author: 'David Money Harris, Sarah L. Harris',
+            isbn: '978-0123944245',
+            category: 'Lab Manuals',
+            dept: 'Digital Logic',
+            totalCopies: 4,
+            availableCopies: 2,
+            cover: PRESET_COVERS.eee,
+            description: 'Combinational and sequential logic design, Verilog/SystemVerilog labs, and processor microarchitecture.'
+          },
+          {
+            id: 'b-4',
+            title: 'Fundamentals of Electric Circuits',
+            author: 'Charles K. Alexander, Matthew N. O. Sadiku',
+            isbn: '978-0078028229',
+            category: 'Textbooks',
+            dept: 'EEE',
+            totalCopies: 5,
+            availableCopies: 4,
+            cover: PRESET_COVERS.eee,
+            description: 'Foundational DC/AC circuit analysis, operational amplifiers, Laplace transforms, and frequency response.'
+          },
+          {
+            id: 'b-5',
+            title: 'Linear Algebra and Its Applications',
+            author: 'Gilbert Strang',
+            isbn: '978-0030105678',
+            category: 'Reference',
+            dept: 'Math',
+            totalCopies: 4,
+            availableCopies: 3,
+            cover: PRESET_COVERS.math,
+            description: 'Vector spaces, eigenvalues, SVD, and matrix decompositions for engineering and machine learning.'
+          },
+          {
+            id: 'b-6',
+            title: 'IEEE Transactions on Network & Service Journal',
+            author: 'IEEE Communications Society',
+            isbn: 'ISSN-1932-4537',
+            category: 'Journals',
+            dept: 'Networking',
+            totalCopies: 3,
+            availableCopies: 3,
+            cover: PRESET_COVERS.net,
+            description: 'Peer-reviewed research compilation on software-defined networking, cloud telemetry, and edge reliability.'
+          }
+        ],
+        loans: [
+          {
+            id: 'l-1',
+            bookId: 'b-1',
+            bookTitle: 'Introduction to Algorithms (CLRS)',
+            studentName: 'Mahmudul Hasan',
+            studentId: '221-15-4082',
+            borrowDate: addDaysStr(-10),
+            dueDate: addDaysStr(4),
+            returnDate: null,
+            status: 'Active',
+            renewed: false,
+            fine: 0
+          },
+          {
+            id: 'l-2',
+            bookId: 'b-3',
+            bookTitle: 'Digital Design & Computer Architecture',
+            studentName: 'Nusrat Jahan',
+            studentId: '221-14-3019',
+            borrowDate: addDaysStr(-22),
+            dueDate: addDaysStr(-4),
+            returnDate: null,
+            status: 'Overdue',
+            renewed: false,
+            fine: 120
+          },
+          {
+            id: 'l-3',
+            bookId: 'b-5',
+            bookTitle: 'Linear Algebra and Its Applications',
+            studentName: 'Mahmudul Hasan',
+            studentId: '221-15-4082',
+            borrowDate: addDaysStr(-35),
+            dueDate: addDaysStr(-21),
+            returnDate: addDaysStr(-22),
+            status: 'Returned',
+            renewed: true,
+            fine: 0
+          }
+        ],
+        requests: [
+          {
+            id: 'r-1',
+            bookId: 'b-2',
+            bookTitle: 'Computer Networking: A Top-Down Approach',
+            studentName: 'Mahmudul Hasan',
+            studentId: '221-15-4082',
+            days: 14,
+            note: 'Needed for CSE-305 lab preparation',
+            status: 'Pending',
+            createdAt: todayStr()
+          },
+          {
+            id: 'r-2',
+            bookId: 'b-4',
+            bookTitle: 'Fundamentals of Electric Circuits',
+            studentName: 'Tanvir Ahmed',
+            studentId: '222-14-3112',
+            days: 14,
+            note: 'Midterm reference',
+            status: 'Pending',
+            createdAt: todayStr()
+          }
+        ]
+      };
+
+      let db = loadDB();
+      let currentUser = loadSession();
+      let activeAuthTab = 'login';
+      let activeCategory = 'All';
+      let modalBookId = null;
+      let bookFormCover = PRESET_COVERS.cse;
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DB));
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+
+      function saveDB() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function saveSession(user) {
+        currentUser = user;
+        if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+        else localStorage.removeItem(SESSION_KEY);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const style = type === 'error' ? 'border-rose-500/50 text-rose-200' : type === 'amber' ? 'border-amber-500/50 text-amber-200' : 'border-cyan-500/50 text-cyan-200';
+        const dot = type === 'error' ? 'bg-rose-400' : type === 'amber' ? 'bg-amber-400' : 'bg-cyan-400';
+        el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#111827] border ${style} shadow-xl text-sm animate-fade-slide`;
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${dot} shrink-0"></span><span>${escapeHtml(msg)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      // =========================================================
+      // AUTH GATEWAY
+      // =========================================================
+      document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAuthTab = btn.dataset.authTab;
+          document.querySelectorAll('.auth-tab-btn').forEach(b => {
+            b.className = 'auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-400 hover:text-white';
+          });
+          btn.className = 'auth-tab-btn py-2 px-2 text-xs sm:text-sm font-semibold rounded-lg transition-all bg-[#1f2937] text-white';
+
+          const heading = document.getElementById('auth-heading');
+          const subtext = document.getElementById('auth-subtext');
+          const fName = document.getElementById('field-fullname');
+          const fDept = document.getElementById('field-department');
+          const fPass = document.getElementById('field-password');
+          const fRole = document.getElementById('field-role');
+          const submitBtn = document.getElementById('auth-submit-btn');
+
+          if (activeAuthTab === 'login') {
+            heading.textContent = 'Log in to UniLibrary';
+            subtext.textContent = 'Sign in with your university ID or email to continue.';
+            fName.classList.add('hidden');
+            fDept.classList.add('hidden');
+            fPass.classList.remove('hidden');
+            fRole.classList.remove('hidden');
+            submitBtn.textContent = 'Log in';
+          } else if (activeAuthTab === 'register') {
+            heading.textContent = 'Register for UniLibrary';
+            subtext.textContent = 'Create your student or staff library account.';
+            fName.classList.remove('hidden');
+            fDept.classList.remove('hidden');
+            fPass.classList.remove('hidden');
+            fRole.classList.remove('hidden');
+            submitBtn.textContent = 'Continue';
+          } else {
+            heading.textContent = 'Reset Password';
+            subtext.textContent = 'We will send a recovery link to your university email.';
+            fName.classList.add('hidden');
+            fDept.classList.add('hidden');
+            fPass.classList.add('hidden');
+            fRole.classList.add('hidden');
+            submitBtn.textContent = 'Send Reset Link';
+          }
+        });
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById('auth-identifier').value.trim();
+        if (activeAuthTab === 'forgot') {
+          showToast(`Password reset link sent to ${identifier}`, 'amber');
+          return;
+        }
+        const roleInput = document.querySelector('input[name="auth-role"]:checked');
+        const role = roleInput ? roleInput.value : 'Student';
+        const fullName = document.getElementById('auth-fullname').value.trim() || (identifier.includes('@') ? identifier.split('@')[0] : identifier);
+        saveSession({ name: fullName, identifier, role });
+        enterDashboard();
+        showToast(`Signed in as ${fullName} (${role})`);
+      });
+
+      document.getElementById('demo-dashboard-btn').addEventListener('click', () => {
+        saveSession({ name: 'Mahmudul Hasan', identifier: '221-15-4082', role: 'Student' });
+        enterDashboard();
+        showToast('Entered Demo Dashboard');
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        saveSession(null);
+        document.getElementById('dashboard-view').classList.add('hidden');
+        document.getElementById('auth-view').classList.remove('hidden');
+        showToast('Logged out', 'amber');
+      });
+
+      document.getElementById('header-role-select').addEventListener('change', (e) => {
+        if (!currentUser) return;
+        currentUser.role = e.target.value;
+        saveSession(currentUser);
+        renderAll();
+        showToast(`Switched active role to ${currentUser.role}`);
+      });
+
+      // =========================================================
+      // TABS
+      // =========================================================
+      function switchTab(tab) {
+        document.querySelectorAll('.dash-tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('border-cyan-400', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-slate-400', !active);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.classList.toggle('text-cyan-400', active);
+        });
+        ['catalog', 'loans', 'requests', 'staff'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        });
+      }
+
+      document.querySelectorAll('.dash-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      function enterDashboard() {
+        document.getElementById('auth-view').classList.add('hidden');
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        document.getElementById('nav-user-name').textContent = currentUser.name;
+        document.getElementById('header-role-select').value = currentUser.role;
+        document.getElementById('book-cover-preview').src = bookFormCover;
+        renderAll();
+      }
+
+      function renderAll() {
+        updateBadges();
+        populateRequestBookSelect();
+        renderCatalog();
+        renderLoans();
+        renderRequests();
+        renderStaffDashboard();
+      }
+
+      function updateBadges() {
+        const activeLoans = db.loans.filter(l => l.status !== 'Returned').length;
+        const pendingReq = db.requests.filter(r => r.status === 'Pending').length;
+        document.getElementById('badge-active-loans').textContent = activeLoans;
+        document.getElementById('badge-pending-req').textContent = pendingReq;
+      }
+
+      // =========================================================
+      // CATALOG
+      // =========================================================
+      document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach(c => {
+            c.className = 'cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0b0f19] text-slate-300 border border-[#1f2937] hover:border-cyan-500/40';
+          });
+          chip.className = 'cat-chip shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-[#0b0f19]';
+          renderCatalog();
+        });
+      });
+
+      document.getElementById('catalog-search').addEventListener('input', renderCatalog);
+      document.getElementById('catalog-dept').addEventListener('change', renderCatalog);
+      document.getElementById('catalog-avail').addEventListener('change', renderCatalog);
+
+      function renderCatalog() {
+        const q = document.getElementById('catalog-search').value.toLowerCase().trim();
+        const dept = document.getElementById('catalog-dept').value;
+        const avail = document.getElementById('catalog-avail').value;
+
+        const filtered = db.books.filter(b => {
+          const matchCat = activeCategory === 'All' || b.category === activeCategory;
+          const matchDept = dept === 'All' || b.dept === dept;
+          const matchAvail = avail === 'All' || (avail === 'Available' ? b.availableCopies > 0 : b.availableCopies === 0);
+          const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.isbn.toLowerCase().includes(q);
+          return matchCat && matchDept && matchAvail && matchQ;
+        });
+
+        document.getElementById('catalog-count').textContent = filtered.length;
+        const grid = document.getElementById('catalog-grid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full bg-[#111827] border border-[#1f2937] rounded-2xl p-10 text-center text-slate-400 text-sm">No books match your search filters.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(b => {
+          const isAvail = b.availableCopies > 0;
+          return `
+            <article data-book-id="${escapeHtml(b.id)}" class="book-card group bg-[#111827] border border-[#1f2937] hover:border-cyan-500/45 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all">
+              <div class="relative aspect-[4/3] bg-[#0b0f19] overflow-hidden">
+                <img src="${b.cover}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-[#0b0f19]/85 border border-[#1f2937] text-[10px] font-semibold text-sky-300">${escapeHtml(b.dept)}</span>
+                <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-bold ${isAvail ? 'bg-cyan-500 text-[#0b0f19]' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'}">${isAvail ? `${b.availableCopies} Left` : 'Checked Out'}</span>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-[11px] font-medium text-cyan-400 mb-1">${escapeHtml(b.category)}</div>
+                  <h3 class="text-sm font-bold text-white leading-snug line-clamp-2">${escapeHtml(b.title)}</h3>
+                  <p class="text-xs text-slate-400 mt-1 truncate">${escapeHtml(b.author)}</p>
+                </div>
+                <button type="button" data-borrow-id="${escapeHtml(b.id)}" ${isAvail ? '' : 'disabled'}
+                  class="quick-borrow-btn w-full py-2 px-3 rounded-xl text-xs font-bold transition-colors ${isAvail ? 'bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-[#0b0f19] border border-cyan-500/35' : 'bg-[#0b0f19] text-slate-500 border border-[#1f2937] cursor-not-allowed'}">
+                  ${isAvail ? 'Request Borrow' : 'Unavailable'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.book-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.quick-borrow-btn')) return;
+            openBookModal(card.dataset.bookId);
+          });
+        });
+
+        document.querySelectorAll('.quick-borrow-btn').forEach(btn => {
+          btn.addEventListener('click', () => submitBorrowRequest(btn.dataset.borrowId, 14, 'Requested from Catalog'));
+        });
+      }
+
+      // Book Modal
+      const bookModal = document.getElementById('book-modal');
+      function openBookModal(id) {
+        const b = db.books.find(item => item.id === id);
+        if (!b) return;
+        modalBookId = id;
+        document.getElementById('modal-cat-badge').textContent = b.category;
+        document.getElementById('modal-cover').src = b.cover;
+        document.getElementById('modal-title').textContent = b.title;
+        document.getElementById('modal-author').textContent = b.author;
+        document.getElementById('modal-desc').textContent = b.description;
+        document.getElementById('modal-dept').textContent = b.dept;
+        document.getElementById('modal-isbn').textContent = b.isbn;
+        document.getElementById('modal-copies').textContent = `${b.availableCopies} of ${b.totalCopies}`;
+        const borrowBtn = document.getElementById('modal-borrow-btn');
+        borrowBtn.disabled = b.availableCopies <= 0;
+        borrowBtn.textContent = b.availableCopies > 0 ? 'Request Borrow' : 'Currently Unavailable';
+        bookModal.classList.remove('hidden');
+      }
+
+      document.getElementById('close-book-modal').addEventListener('click', () => bookModal.classList.add('hidden'));
+      document.getElementById('modal-borrow-btn').addEventListener('click', () => {
+        if (!modalBookId) return;
+        submitBorrowRequest(modalBookId, 14, 'Requested via detail modal');
+        bookModal.classList.add('hidden');
+      });
+
+      function submitBorrowRequest(bookId, days, note) {
+        const book = db.books.find(b => b.id === bookId);
+        if (!book || book.availableCopies <= 0) {
+          showToast('No copies available right now', 'error');
+          return;
+        }
+        db.requests.unshift({
+          id: 'r-' + Date.now(),
+          bookId: book.id,
+          bookTitle: book.title,
+          studentName: currentUser.name,
+          studentId: currentUser.identifier,
+          days: Number(days) || 14,
+          note: note || '',
+          status: 'Pending',
+          createdAt: todayStr()
+        });
+        saveDB();
+        renderAll();
+        showToast(`Borrow request submitted for "${book.title}"`);
+      }
+
+      // =========================================================
+      // MY LOANS & RETURN HISTORY
+      // =========================================================
+      function renderLoans() {
+        const active = db.loans.filter(l => l.status !== 'Returned');
+        const grid = document.getElementById('active-loans-grid');
+        if (active.length === 0) {
+          grid.innerHTML = `<div class="col-span-full bg-[#111827] border border-[#1f2937] rounded-2xl p-8 text-center text-slate-400 text-sm">No active loans at the moment.</div>`;
+        } else {
+          grid.innerHTML = active.map(l => {
+            const isOverdue = l.status === 'Overdue' || l.dueDate < todayStr();
+            return `
+              <div class="bg-[#111827] border ${isOverdue ? 'border-rose-500/45' : 'border-[#1f2937]'} rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${isOverdue ? 'bg-rose-500/15 text-rose-300 border border-rose-500/35' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/35'}">${isOverdue ? 'Overdue' : 'Active'}</span>
+                    <span class="text-xs text-slate-400 font-mono">${escapeHtml(l.studentId)}</span>
+                  </div>
+                  <h4 class="text-base font-bold text-white">${escapeHtml(l.bookTitle)}</h4>
+                  <p class="text-xs text-slate-400 mt-1">Borrower: ${escapeHtml(l.studentName)}</p>
+                  <div class="mt-3 text-xs text-slate-300 space-y-1">
+                    <div>Borrowed: <span class="font-mono">${escapeHtml(l.borrowDate)}</span></div>
+                    <div>Due Date: <span class="font-mono ${isOverdue ? 'text-rose-300 font-semibold' : 'text-sky-300'}">${escapeHtml(l.dueDate)}</span></div>
+                  </div>
+                </div>
+                <div class="flex gap-2 pt-3 border-t border-[#1f2937]">
+                  <button type="button" data-renew-id="${escapeHtml(l.id)}" ${l.renewed ? 'disabled' : ''}
+                    class="renew-loan-btn flex-1 py-2 rounded-xl bg-[#0b0f19] hover:bg-[#1f2937] disabled:opacity-40 border border-[#1f2937] text-xs font-semibold text-cyan-300 cursor-pointer">
+                    ${l.renewed ? 'Renewed' : 'Renew (+7d)'}
+                  </button>
+                  <button type="button" data-return-id="${escapeHtml(l.id)}"
+                    class="return-loan-btn flex-1 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-[#0b0f19] text-xs font-bold cursor-pointer">
+                    Mark Returned
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          document.querySelectorAll('.renew-loan-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const l = db.loans.find(item => item.id === btn.dataset.renewId);
+              if (!l) return;
+              l.dueDate = addDaysStr(7);
+              l.renewed = true;
+              l.status = 'Active';
+              l.fine = 0;
+              saveDB(); renderAll();
+              showToast(`Renewed "${l.bookTitle}" for 7 days`);
+            });
+          });
+
+          document.querySelectorAll('.return-loan-btn').forEach(btn => {
+            btn.addEventListener('click', () => markLoanReturned(btn.dataset.returnId));
+          });
+        }
+
+        const returned = db.loans.filter(l => l.status === 'Returned');
+        const tbody = document.getElementById('loan-history-body');
+        if (returned.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">No returned books yet.</td></tr>`;
+        } else {
+          tbody.innerHTML = returned.map(l => `
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">${escapeHtml(l.bookTitle)}</td>
+              <td class="px-4 py-3 text-slate-300">${escapeHtml(l.studentName)}</td>
+              <td class="px-4 py-3 font-mono text-xs text-slate-400">${escapeHtml(l.borrowDate)}</td>
+              <td class="px-4 py-3 font-mono text-xs text-cyan-300">${escapeHtml(l.returnDate || todayStr())}</td>
+              <td class="px-4 py-3 text-slate-300">&#2547; ${Number(l.fine || 0)}</td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      function markLoanReturned(loanId) {
+        const l = db.loans.find(item => item.id === loanId);
+        if (!l || l.status === 'Returned') return;
+        l.status = 'Returned';
+        l.returnDate = todayStr();
+        const book = db.books.find(b => b.id === l.bookId);
+        if (book) book.availableCopies = Math.min(book.totalCopies, book.availableCopies + 1);
+        saveDB(); renderAll();
+        showToast(`Returned "${l.bookTitle}"`);
+      }
+
+      // =========================================================
+      // BORROWING REQUESTS
+      // =========================================================
+      function populateRequestBookSelect() {
+        const sel = document.getElementById('req-book-select');
+        sel.innerHTML = db.books.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)} (${b.availableCopies} avail)</option>`).join('');
+      }
+
+      document.getElementById('quick-request-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitBorrowRequest(
+          document.getElementById('req-book-select').value,
+          document.getElementById('req-days-select').value,
+          document.getElementById('req-note').value.trim()
+        );
+        e.target.reset();
+      });
+
+      function renderRequests() {
+        const list = document.getElementById('requests-list');
+        if (db.requests.length === 0) {
+          list.innerHTML = `<div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-8 text-center text-slate-400 text-sm">No borrowing requests submitted.</div>`;
+          return;
+        }
+        list.innerHTML = db.requests.map(r => {
+          const badge = r.status === 'Approved'
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+            : r.status === 'Rejected'
+              ? 'bg-rose-500/15 text-rose-300 border-rose-500/35'
+              : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+          return `
+            <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${badge}">${escapeHtml(r.status)}</span>
+                  <span class="text-xs text-slate-400">${escapeHtml(r.days)} days • ${escapeHtml(r.createdAt)}</span>
+                </div>
+                <h4 class="text-sm font-bold text-white">${escapeHtml(r.bookTitle)}</h4>
+                <p class="text-xs text-slate-400">Student: ${escapeHtml(r.studentName)} (${escapeHtml(r.studentId)})${r.note ? ` • ${escapeHtml(r.note)}` : ''}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // =========================================================
+      // LIBRARIAN & ADMIN DASHBOARD
+      // =========================================================
+      document.querySelectorAll('.preset-cover-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bookFormCover = PRESET_COVERS[btn.dataset.cover] || PRESET_COVERS.cse;
+          document.getElementById('book-cover-preview').src = bookFormCover;
+        });
+      });
+
+      document.getElementById('book-cover-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          bookFormCover = ev.target.result;
+          document.getElementById('book-cover-preview').src = bookFormCover;
+          showToast('Cover image loaded');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('book-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('book-edit-id').value;
+        const copies = Math.max(1, parseInt(document.getElementById('book-copies').value, 10) || 1);
+
+        if (editId) {
+          const b = db.books.find(item => item.id === editId);
+          if (b) {
+            const diff = copies - b.totalCopies;
+            b.title = document.getElementById('book-title').value.trim();
+            b.author = document.getElementById('book-author').value.trim();
+            b.isbn = document.getElementById('book-isbn').value.trim();
+            b.category = document.getElementById('book-category').value;
+            b.dept = document.getElementById('book-dept').value;
+            b.totalCopies = copies;
+            b.availableCopies = Math.max(0, b.availableCopies + diff);
+            b.description = document.getElementById('book-desc').value.trim();
+            b.cover = bookFormCover;
+            showToast(`Updated "${b.title}"`);
+          }
+        } else {
+          db.books.unshift({
+            id: 'b-' + Date.now(),
+            title: document.getElementById('book-title').value.trim(),
+            author: document.getElementById('book-author').value.trim(),
+            isbn: document.getElementById('book-isbn').value.trim(),
+            category: document.getElementById('book-category').value,
+            dept: document.getElementById('book-dept').value,
+            totalCopies: copies,
+            availableCopies: copies,
+            cover: bookFormCover,
+            description: document.getElementById('book-desc').value.trim()
+          });
+          showToast('Added new book to catalog');
+        }
+        resetBookForm();
+        saveDB();
+        renderAll();
+      });
+
+      function resetBookForm() {
+        document.getElementById('book-form').reset();
+        document.getElementById('book-edit-id').value = '';
+        document.getElementById('book-form-heading').textContent = 'Add New Book to Catalog';
+        document.getElementById('book-submit-btn').textContent = 'Save Book';
+        document.getElementById('cancel-edit-book-btn').classList.add('hidden');
+        bookFormCover = PRESET_COVERS.cse;
+        document.getElementById('book-cover-preview').src = bookFormCover;
+      }
+
+      document.getElementById('cancel-edit-book-btn').addEventListener('click', resetBookForm);
+
+      function renderStaffDashboard() {
+        const totalBooks = db.books.reduce((sum, b) => sum + Number(b.totalCopies || 0), 0);
+        const activeLoans = db.loans.filter(l => l.status !== 'Returned').length;
+        const pendingReq = db.requests.filter(r => r.status === 'Pending').length;
+        const overdueCount = db.loans.filter(l => l.status === 'Overdue' || (l.status !== 'Returned' && l.dueDate < todayStr())).length;
+
+        document.getElementById('kpi-total-books').textContent = totalBooks;
+        document.getElementById('kpi-active-loans').textContent = activeLoans;
+        document.getElementById('kpi-pending-req').textContent = pendingReq;
+        document.getElementById('kpi-overdue').textContent = overdueCount;
+
+        // Requests queue
+        const pendingList = db.requests.filter(r => r.status === 'Pending');
+        const qBox = document.getElementById('staff-requests-queue');
+        if (pendingList.length === 0) {
+          qBox.innerHTML = `<div class="text-sm text-slate-400 py-4">No pending borrowing requests.</div>`;
+        } else {
+          qBox.innerHTML = pendingList.map(r => `
+            <div class="bg-[#0b0f19] border border-[#1f2937] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-white">${escapeHtml(r.bookTitle)}</div>
+                <div class="text-xs text-slate-400">${escapeHtml(r.studentName)} (${escapeHtml(r.studentId)}) • ${escapeHtml(r.days)} days</div>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-req-approve="${escapeHtml(r.id)}" class="req-approve-btn px-3.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#0b0f19] text-xs font-bold cursor-pointer">Approve</button>
+                <button type="button" data-req-reject="${escapeHtml(r.id)}" class="req-reject-btn px-3.5 py-1.5 rounded-lg bg-[#111827] hover:bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-semibold cursor-pointer">Reject</button>
+              </div>
+            </div>
+          `).join('');
+
+          document.querySelectorAll('.req-approve-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const req = db.requests.find(item => item.id === btn.dataset.reqApprove);
+              if (!req) return;
+              const book = db.books.find(b => b.id === req.bookId);
+              if (!book || book.availableCopies <= 0) {
+                showToast('No available copies to approve', 'error');
+                return;
+              }
+              req.status = 'Approved';
+              book.availableCopies -= 1;
+              db.loans.unshift({
+                id: 'l-' + Date.now(),
+                bookId: book.id,
+                bookTitle: book.title,
+                studentName: req.studentName,
+                studentId: req.studentId,
+                borrowDate: todayStr(),
+                dueDate: addDaysStr(req.days),
+                returnDate: null,
+                status: 'Active',
+                renewed: false,
+                fine: 0
+              });
+              saveDB(); renderAll();
+              showToast(`Approved borrow request for "${book.title}"`);
+            });
+          });
+
+          document.querySelectorAll('.req-reject-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const req = db.requests.find(item => item.id === btn.dataset.reqReject);
+              if (!req) return;
+              req.status = 'Rejected';
+              saveDB(); renderAll();
+              showToast(`Rejected request for "${req.bookTitle}"`, 'amber');
+            });
+          });
+        }
+
+        // Returns table
+        const retBody = document.getElementById('staff-returns-body');
+        retBody.innerHTML = db.loans.map(l => {
+          const isOverdue = l.status === 'Overdue' || (l.status !== 'Returned' && l.dueDate < todayStr());
+          return `
+            <tr>
+              <td class="px-4 py-3 font-medium text-white">${escapeHtml(l.bookTitle)}</td>
+              <td class="px-4 py-3 text-slate-300">${escapeHtml(l.studentName)} <span class="text-xs text-slate-500 font-mono">(${escapeHtml(l.studentId)})</span></td>
+              <td class="px-4 py-3 font-mono text-xs text-slate-300">${escapeHtml(l.dueDate)}</td>
+              <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${l.status === 'Returned' ? 'bg-emerald-500/15 text-emerald-300' : isOverdue ? 'bg-rose-500/15 text-rose-300' : 'bg-cyan-500/15 text-cyan-300'}">${escapeHtml(isOverdue && l.status !== 'Returned' ? 'Overdue' : l.status)}</span>
+              </td>
+              <td class="px-4 py-3">
+                <button type="button" data-fine-id="${escapeHtml(l.id)}" class="toggle-fine-btn px-2.5 py-1 rounded-lg bg-[#0b0f19] border border-[#1f2937] text-xs font-mono ${l.fine > 0 ? 'text-rose-300' : 'text-slate-300'} cursor-pointer">
+                  &#2547; ${Number(l.fine || 0)} (Toggle)
+                </button>
+              </td>
+              <td class="px-4 py-3 text-right">
+                ${l.status !== 'Returned'
+                  ? `<button type="button" data-staff-ret="${escapeHtml(l.id)}" class="staff-ret-btn text-xs font-semibold text-cyan-300 hover:text-white cursor-pointer">Mark Returned</button>`
+                  : `<span class="text-xs text-slate-500">Completed</span>`}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.toggle-fine-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const l = db.loans.find(item => item.id === btn.dataset.fineId);
+            if (!l) return;
+            l.fine = l.fine > 0 ? 0 : 100;
+            saveDB(); renderAll();
+            showToast(`Updated fine to BDT ${l.fine}`);
+          });
+        });
+
+        document.querySelectorAll('.staff-ret-btn').forEach(btn => {
+          btn.addEventListener('click', () => markLoanReturned(btn.dataset.staffRet));
+        });
+
+        // Inventory table
+        const invBody = document.getElementById('staff-inventory-body');
+        invBody.innerHTML = db.books.map(b => `
+          <tr>
+            <td class="px-4 py-3 font-medium text-white">${escapeHtml(b.title)}</td>
+            <td class="px-4 py-3 text-xs text-slate-400">${escapeHtml(b.dept)} • ${escapeHtml(b.category)}</td>
+            <td class="px-4 py-3 font-mono text-xs text-cyan-300">${b.availableCopies} / ${b.totalCopies}</td>
+            <td class="px-4 py-3 text-right space-x-3">
+              <button type="button" data-edit-book="${escapeHtml(b.id)}" class="edit-book-btn text-xs font-semibold text-sky-400 hover:text-white cursor-pointer">Edit</button>
+              <button type="button" data-del-book="${escapeHtml(b.id)}" class="del-book-btn text-xs font-semibold text-rose-400 hover:text-rose-300 cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.edit-book-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const b = db.books.find(item => item.id === btn.dataset.editBook);
+            if (!b) return;
+            document.getElementById('book-edit-id').value = b.id;
+            document.getElementById('book-title').value = b.title;
+            document.getElementById('book-author').value = b.author;
+            document.getElementById('book-isbn').value = b.isbn;
+            document.getElementById('book-category').value = b.category;
+            document.getElementById('book-dept').value = b.dept;
+            document.getElementById('book-copies').value = b.totalCopies;
+            document.getElementById('book-desc').value = b.description;
+            bookFormCover = b.cover;
+            document.getElementById('book-cover-preview').src = b.cover;
+            document.getElementById('book-form-heading').textContent = 'Edit Book';
+            document.getElementById('book-submit-btn').textContent = 'Update Book';
+            document.getElementById('cancel-edit-book-btn').classList.remove('hidden');
+            document.getElementById('book-form').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        document.querySelectorAll('.del-book-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            db.books = db.books.filter(item => item.id !== btn.dataset.delBook);
+            saveDB(); renderAll();
+            showToast('Book removed from catalog', 'amber');
+          });
+        });
+      }
+
+      // CSV Export
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const header = ['Loan ID', 'Book Title', 'Student Name', 'Student ID', 'Borrow Date', 'Due Date', 'Return Date', 'Status', 'Fine BDT'];
+        const lines = [header.join(',')];
+        db.loans.forEach(l => {
+          lines.push([l.id, l.bookTitle, l.studentName, l.studentId, l.borrowDate, l.dueDate, l.returnDate || '', l.status, l.fine || 0]
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'unilibrary_loans_report.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported UniLibrary loans CSV');
+      });
+
+      // Reset Demo Data
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        db = JSON.parse(JSON.stringify(DEFAULT_DB));
+        saveDB();
+        resetBookForm();
+        renderAll();
+        showToast('Demo data restored to defaults', 'amber');
+      });
+
+      if (currentUser) {
+        enterDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>
